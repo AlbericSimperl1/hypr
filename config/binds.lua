@@ -1,5 +1,5 @@
 local mainMod = "SUPER"
-local qsBar = "qs -p ~/bar_hypr/b2 ipc call bar toggle "
+local qsBar = "qs -p ~/bar_hypr/macos ipc call bar toggle "
 local launchPrefix = "uwsm app -- "
 
 
@@ -126,12 +126,12 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
 -- Brightness: via de quickshell-bar (ddcutil naar het externe scherm + toast)
-local qsOsd = "qs -p ~/bar_hypr/b2 ipc call osd "
+local qsOsd = "qs -p ~/bar_hypr/macos ipc call osd "
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(qsOsd .. "brightness 5"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(qsOsd .. "brightness -5"), { locked = true, repeating = true })
 
-hl.bind(mainMod .. " + SHIFT + U", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle-monitor.sh DP-3"))
-hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle-monitor.sh HDMI-A-1"))
+hl.bind(mainMod .. " + SHIFT + U", hl.dsp.exec_cmd("~/.config/hypr/scripts/monitors.sh UW"))
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd("~/.config/hypr/scripts/monitors.sh 4k"))
 
 -------------------
 ---- UTILITIES ----
@@ -140,6 +140,7 @@ hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggl
 -- Screen Capture
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker -a -n"))
 hl.bind("Print", hl.dsp.exec_cmd("/home/alberic/.local/bin/rishot"))
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("~/.config/hypr/scripts/record.sh"))
 
 
 -- Theming and Wallpaper
@@ -159,12 +160,29 @@ hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(qsBar .. "notifications"))
 local be_keys = { "ampersand", "eacute", "quotedbl", "apostrophe", "parenleft", "minus", "egrave", "underscore",
     "ccedilla" }
 
-for i, key in ipairs(be_keys) do
-    -- Wisselen van workspace (SUPER + leesteken)
-    hl.bind("SUPER + " .. key, hl.dsp.focus({ workspace = i }))
+-- Elke monitor heeft eigen workspaces, zelfde indeling als de bar (b2/Ws.qml):
+-- monitor n (op volgorde van monitor-id) krijgt n*10+1 .. n*10+9, dus 1-9, 11-19, ...
+local function monitor_ws(i)
+    local mon = hl.get_active_monitor()
+    local ids = {}
+    for _, m in ipairs(hl.get_monitors()) do
+        table.insert(ids, m.id)
+    end
+    table.sort(ids)
+    for n, id in ipairs(ids) do
+        if mon and id == mon.id then
+            return (n - 1) * 10 + i
+        end
+    end
+    return i
+end
 
-    -- Venster verplaatsen naar workspace (SUPER + SHIFT + leesteken)
-    hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+for i, key in ipairs(be_keys) do
+    -- Wisselen van workspace op de huidige monitor (SUPER + leesteken)
+    hl.bind("SUPER + " .. key, function() hl.dispatch(hl.dsp.focus({ workspace = monitor_ws(i) })) end)
+
+    -- Venster verplaatsen naar workspace op de huidige monitor (SUPER + SHIFT + leesteken)
+    hl.bind("SUPER + SHIFT + " .. key, function() hl.dispatch(hl.dsp.window.move({ workspace = monitor_ws(i) })) end)
 end
 
 -- Move to adjacent workspaces and next empty on a given monitor
@@ -189,3 +207,6 @@ hl.bind("SUPER + W", function() hl.plugin.hymission.toggle() end)
 
 hl.bind(mainMod .. " + colon", hl.dsp.layout("move +col"))
 hl.bind(mainMod .. " + comma", hl.dsp.layout("move -col"))
+
+-- sinkswitch popup
+hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("kitty --class kitty-sinkswitch -e ~/scripts/sinkswitch.sh"))

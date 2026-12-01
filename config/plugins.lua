@@ -47,7 +47,8 @@ hl.config({
             column_spacing = 56,
 
         },
-    },
+
+   },
 })
 
 -- hl.config({
@@ -65,3 +66,4 @@ hl.config({
 --             }
 --      }
 -- })
+

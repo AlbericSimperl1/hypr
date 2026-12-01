@@ -1,23 +1,18 @@
 #!/bin/bash
-MONITOR=$1
+# Toggle a monitor on/off: monitors.sh UW | 4k
+case "$1" in
+    UW) OUTPUT=DP-3; RULE="3440x1440@200,6144x0,1" ;;
+    4k) OUTPUT=DP-2; RULE="3840x2160@60,2304x0,1" ;;
+    *)  notify-send "monitors.sh: gebruik UW of 4k"; exit 1 ;;
+esac
 
-if [ -z "$MONITOR" ]; then
-    notify-send "no arg"
-    exit 1
-fi
-
-IS_DISABLED=$(hyprctl monitors -j | jq -r ".[] | select(.name==\"$MONITOR\") | .disabled")
+# Disabled monitors are missing from `hyprctl monitors`, so check the full list.
+IS_DISABLED=$(hyprctl monitors all -j | jq -r ".[] | select(.name==\"$OUTPUT\") | .disabled")
 
 if [ "$IS_DISABLED" = "false" ]; then
-    hyprctl keyword monitor "$MONITOR",disable
-    notify-send "$MONITOR disabled"
+    hyprctl keyword monitor "$OUTPUT",disable
+    notify-send "$1 uit"
 else
-    if [ "$MONITOR" == "DP-3" ]; then # Ultrawide
-        hyprctl keyword monitor "$MONITOR",3440x1440@144,auto,1
-    elif [ "$MONITOR" == "HDMI-A-1" ]; then # 4K Panel
-        hyprctl keyword monitor "$MONITOR",3840x2160@60,auto,1
-    else
-        hyprctl keyword monitor "$MONITOR",preferred,auto,1
-    fi
-    notify-send "$MONITOR enabled"
+    hyprctl keyword monitor "$OUTPUT,$RULE"
+    notify-send "$1 aan"
 fi
