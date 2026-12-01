@@ -31,7 +31,7 @@ hl.config({
         blur = {
             enabled = true,
             size = 2,   -- straal per pass: hoger = waziger
-            passes = 4, -- aantal passes: hoger = gladder/sterker, maar zwaarder voor de GPU
+            passes = 3, -- aantal passes: hoger = gladder/sterker, maar zwaarder voor de GPU
             special = true,
         },
     },
