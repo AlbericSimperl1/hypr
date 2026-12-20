@@ -2,20 +2,6 @@ local mainMod = "SUPER"
 local launchPrefix = "uwsm app -- "
 
 
--- hl.config({
---     plugin = {
---         scrolloverview = {
---             gesture_distance = 300, -- how far is the "max" for the gesture
---             scale = 0.67,           -- preferred overview scale
---             workspace_gap = 100,
---             layout = "horizontal",  -- vertical, horizontal, or auto (per-monitor orientation)
---             wallpaper = 0,          -- 0: global only, 1: per-workspace only, 2: both
---             blur = true,            -- blur only the main overview wallpaper
---         },
---     },
--- })
-
--- )
 
 hl.config({
     plugin = {
@@ -51,19 +37,17 @@ hl.config({
    },
 })
 
--- hl.config({
---     plugin =
---         { pointer_trail =
---             {
---                 enabled = true,
---                 trail_length = 40,
---                 opacity = 0.5,
---                 min_speed = 0.51,
---                 cursor_image_path = "",
---                 hide_when_fast = true,
---                 hide_speed = 500,
-    
---             }
---      }
--- })
+hl.plugin.hyprfocal.indicator({
+    anchor = "top",
+    size = { x = 4, y = "0%" },
+    hide = { delay = 1, duration = 000, style = "slide", reveal_on_mouse = false },
+})
+
+hl.plugin.hyprfocal.focus_effect({
+    keyboard = "flash",
+    mouse = "flash",
+    flash = { opacity = 0.92 },
+})
+
+
 

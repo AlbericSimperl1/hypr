@@ -1,5 +1,5 @@
 local mainMod = "SUPER"
-local qsBar = "qs -p ~/bar_hypr/macos ipc call bar toggle "
+local qsBar = "qs -p ~/macmac ipc call bar toggle "
 local launchPrefix = "uwsm app -- "
 
 
@@ -49,6 +49,12 @@ end
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag())
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize())
 
+-- Resize with keyboard (verschuift de split)
+hl.bind(mainMod .. " + ALT + Left", hl.dsp.window.resize({ x = -50, y = 0, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + ALT + Right", hl.dsp.window.resize({ x = 50, y = 0, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + ALT + Up", hl.dsp.window.resize({ x = 0, y = -50, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + ALT + Down", hl.dsp.window.resize({ x = 0, y = 50, relative = true }), { repeating = true })
+
 -- Zoom
 local function zoomfunction(value)
     local zoomvalue = hl.get_config("cursor:zoom_factor")
@@ -94,9 +100,10 @@ hl.bind("XF86Calculator", hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
 hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd(launchPrefix .. BROWSER))
 -- hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd(helium))
 hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. " -e btop"))
-hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(qsBar .. "settings"))
+hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(qsBar .. "power"))
 
-hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(qsBar .. "power"))
+hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(qsBar .. "settings"))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(qsBar .. "bluetooth"))
 -- hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("~/.config/hypr/scripts/rofi.sh"))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("/home/alberic/launcher/target/release/rust-launcher"))
 
@@ -126,7 +133,7 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
 -- Brightness: via de quickshell-bar (ddcutil naar het externe scherm + toast)
-local qsOsd = "qs -p ~/bar_hypr/macos ipc call osd "
+local qsOsd = "qs -p ~/.config/quickshell/macos ipc call osd "
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(qsOsd .. "brightness 5"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(qsOsd .. "brightness -5"), { locked = true, repeating = true })
 

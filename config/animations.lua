@@ -113,14 +113,14 @@ hl.animation({
     enabled = true,
     speed = 2.5,
     bezier = "softSnap",
-    style = "slidefadevert",
+    style = "slidefadehor",
 })
 hl.animation({
     leaf = "specialWorkspace",
     enabled = true,
-    speed = 3.5,
+    speed = 0.5,
     bezier = "overshot",
-    style = "slidefadevert 30%",
+    style = "slidefadehor 30%",
 })
 
 hl.config({
